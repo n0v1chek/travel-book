@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+build/
+
+# Uploads
+uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# SSL certificates
+nginx/ssl/*.pem
+nginx/ssl/*.key
+
+# Temporary
+tmp/
+temp/
+
+# Project docs
+CLAUDE.md
+CLAUDE_NOTES.md
+PROJECT_INFO.md
+
+# Backups
+backup-*/
+*.sql
+*.backup
+*.backup-*

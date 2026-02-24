@@ -1,0 +1,43 @@
+/* Critical fix for Telegram Desktop WebView input issues */
+input, textarea {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+  touch-action: manipulation !important;
+  font-size: 16px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: white !important;
+  pointer-events: auto !important;
+  cursor: text !important;
+}
+
+/* Select needs different styles to work properly */
+select {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  touch-action: manipulation !important;
+  font-size: 16px !important;
+  -webkit-appearance: menulist !important;
+  appearance: menulist !important;
+  background: white !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+input:focus, textarea:focus {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  outline: 2px solid #2D7A6E !important;
+}
+
+select:focus {
+  outline: 2px solid #2D7A6E !important;
+}
+
+/* Make sure modal inputs work */
+.fixed.inset-0 input,
+.fixed.inset-0 textarea,
+.fixed.inset-0 select {
+  pointer-events: auto !important;
+}

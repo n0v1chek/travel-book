@@ -1,0 +1,11 @@
+country,country_flag,city,district,name,category,description,address,cover_image,media_urls,is_vip
+Россия,🇷🇺,Москва,Центр,Красная площадь,Достопримечательности,Главная площадь страны с Кремлём и собором Василия Блаженного,Красная площадь,https://i.postimg.cc/4xqLHGvN/red-square.jpg,https://i.postimg.cc/4xqLHGvN/red-square.jpg;https://i.postimg.cc/Kz8XQXLM/kremlin.jpg,FALSE
+Россия,🇷🇺,Москва,Центр,ГУМ,Шоппинг,Исторический универмаг на Красной площади,Красная площадь 3,https://i.postimg.cc/fRG3QXYZ/gum.jpg,,FALSE
+Россия,🇷🇺,Москва,Арбат,Ресторан Пушкинъ,Еда,Легендарный ресторан русской кухни,Тверской бульвар 26А,https://i.postimg.cc/Y0XYZABC/pushkin.jpg,,TRUE
+Россия,🇷🇺,Москва,Арбат,Старый Арбат,Достопримечательности,Пешеходная улица с уличными артистами,ул. Арбат,https://i.postimg.cc/DEFGHIJK/arbat.jpg,https://youtu.be/dQw4w9WgXcQ,FALSE
+Россия,🇷🇺,Санкт-Петербург,Центр,Эрмитаж,Достопримечательности,Один из крупнейших музеев мира,Дворцовая площадь 2,https://i.postimg.cc/LMNOPQRS/hermitage.jpg,https://i.postimg.cc/LMNOPQRS/hermitage.jpg;https://i.postimg.cc/TUVWXYZA/winter-palace.jpg,FALSE
+Россия,🇷🇺,Санкт-Петербург,Центр,Невский проспект,Достопримечательности,Главная улица города,Невский проспект,https://i.postimg.cc/BCDEFGHI/nevsky.jpg,,FALSE
+Россия,🇷🇺,Санкт-Петербург,Петроградская,Петропавловская крепость,Достопримечательности,Историческая крепость на Заячьем острове,Петропавловская крепость 3,https://i.postimg.cc/JKLMNOPQ/fortress.jpg,,FALSE
+Россия,🇷🇺,Казань,Центр,Кремль,Достопримечательности,Казанский Кремль - объект ЮНЕСКО,Кремль,https://i.postimg.cc/RSTUVWXY/kazan-kremlin.jpg,,FALSE
+Россия,🇷🇺,Казань,Центр,Мечеть Кул-Шариф,Достопримечательности,Главная мечеть Татарстана,Кремль,https://i.postimg.cc/ZABCDEFG/kul-sharif.jpg,,FALSE
+Россия,🇷🇺,Сочи,Центр,Олимпийский парк,Развлечения,Парк построенный к Олимпиаде 2014,Олимпийский проспект,https://i.postimg.cc/HIJKLMNO/olympic.jpg,https://youtu.be/sochi2014,FALSE

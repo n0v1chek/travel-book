@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tg-theme-bg-color: #FAFAF9;
+  --tg-theme-text-color: #1A1A2E;
+  --tg-theme-hint-color: #64748b;
+  --tg-theme-link-color: #2D7A6E;
+  --tg-theme-button-color: #2D7A6E;
+  --tg-theme-button-text-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--tg-theme-bg-color, #FAFAF9);
+  color: var(--tg-theme-text-color, #1A1A2E);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Card styles */
+.card {
+  @apply bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-200;
+}
+
+.card:hover {
+  @apply shadow-md;
+}
+
+/* Button styles */
+.btn {
+  @apply px-4 py-3 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2;
+}
+
+.btn-primary {
+  @apply bg-primary-500 text-white hover:bg-primary-600 active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-secondary-400 text-white hover:bg-secondary-500 active:scale-95;
+}
+
+.btn-outline {
+  @apply border-2 border-primary-500 text-primary-500 hover:bg-primary-50 active:scale-95;
+}
+
+/* Category chip */
+.chip {
+  @apply px-3 py-1.5 rounded-full text-sm font-medium inline-flex items-center gap-1.5 transition-all duration-200;
+}
+
+/* Search input */
+.search-input {
+  @apply w-full px-4 py-3 pl-10 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+}
+
+/* Skeleton loading */
+.skeleton {
+  @apply bg-gray-200 rounded animate-pulse;
+}
+
+/* Image placeholder */
+.img-placeholder {
+  @apply bg-gradient-to-br from-primary-100 to-secondary-100 flex items-center justify-center;
+}
+
+/* Safe area padding for mobile */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Telegram Mini App input fixes */
+input, textarea, select {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fix for iOS/Safari input zoom */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+textarea,
+select {
+  font-size: 16px !important;
+}
+
+/* Modal overlay fix */
+.modal-overlay {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* IME (Input Method Editor) support for Chinese, Japanese, Korean */
+input, textarea {
+  ime-mode: active;
+  -webkit-ime-mode: active;
+}
+
+/* Ensure proper font rendering for CJK characters */
+input, textarea, select, button, body {
+  font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 
+               'Noto Sans CJK SC', 'Source Han Sans CN', system-ui, -apple-system, sans-serif;
+}
+
+/* Prevent input composition issues */
+input[type='text'], textarea {
+  -webkit-user-modify: read-write-plaintext-only;
+}

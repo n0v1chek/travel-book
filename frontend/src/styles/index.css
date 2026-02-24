@@ -1,0 +1,519 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tg-theme-bg-color: #FAFAF9;
+  --tg-theme-text-color: #1A1A2E;
+  --tg-theme-hint-color: #64748b;
+  --tg-theme-link-color: #2D7A6E;
+  --tg-theme-button-color: #2D7A6E;
+  --tg-theme-button-text-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--tg-theme-bg-color, #FAFAF9);
+  color: var(--tg-theme-text-color, #1A1A2E);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+.animate-slide-up { animation: slideUp 0.4s ease-out; }
+.animate-pulse { animation: pulse 2s infinite; }
+
+.card {
+  @apply bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-200;
+}
+.card:hover { @apply shadow-md; }
+
+.btn {
+  @apply px-4 py-3 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2;
+}
+.btn-primary { @apply bg-primary-500 text-white hover:bg-primary-600 active:scale-95; }
+.btn-secondary { @apply bg-secondary-400 text-white hover:bg-secondary-500 active:scale-95; }
+.btn-outline { @apply border-2 border-primary-500 text-primary-500 hover:bg-primary-50 active:scale-95; }
+
+.chip {
+  @apply px-3 py-1.5 rounded-full text-sm font-medium inline-flex items-center gap-1.5 transition-all duration-200;
+}
+
+.search-input {
+  @apply w-full px-4 py-3 pl-10 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+}
+
+.skeleton { @apply bg-gray-200 rounded animate-pulse; }
+.img-placeholder { @apply bg-gradient-to-br from-primary-100 to-secondary-100 flex items-center justify-center; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 20px); }
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+
+/* Input fixes for Telegram Mini App */
+input, textarea, select {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  font-size: 16px !important;
+}
+
+/* Enhanced Telegram Mini App input fixes */
+input, textarea, select {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  font-size: 16px !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: white !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Prevent any overlay blocking */
+.fixed {
+  touch-action: auto !important;
+}
+
+/* Ensure modal inputs are interactive */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+textarea {
+  pointer-events: auto !important;
+  cursor: text !important;
+}
+/* Critical fix for Telegram Desktop WebView input issues */
+input, textarea, select {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+  touch-action: manipulation !important;
+  font-size: 16px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: white !important;
+  pointer-events: auto !important;
+  cursor: text !important;
+}
+
+input:focus, textarea:focus {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  outline: 2px solid #2D7A6E !important;
+}
+
+/* Make sure modal doesn't block inputs */
+.fixed.inset-0 {
+  touch-action: auto !important;
+}
+
+.fixed.inset-0 > div {
+  touch-action: auto !important;
+  pointer-events: auto !important;
+}
+
+/* Override any blocking */
+* {
+  -webkit-user-select: text;
+}
+
+/* FIX: Dark text on white background for inputs */
+input, textarea, select {
+  color: #1a1a2e !important;
+  background-color: white !important;
+  caret-color: #1a1a2e !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* FIX: Prevent content from going outside screen edges */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+#root {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+}
+
+/* Ensure all containers stay within bounds */
+.min-h-screen {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+
+/* Fix for cards and list items */
+.card {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Ensure text doesn't overflow */
+p, span, div {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Fix flex items from overflowing */
+.flex {
+  min-width: 0 !important;
+}
+
+.flex-1 {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Truncate long text */
+.truncate {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Fix button groups */
+.flex.gap-1, .flex.gap-2 {
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ensure modals don't overflow */
+.fixed.inset-0 {
+  overflow: hidden !important;
+}
+
+.fixed.inset-0 > div {
+  max-width: 100vw !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Fix horizontal scroll tabs */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ensure main content containers stay bounded */
+.p-4, .px-4, .p-3, .px-3 {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Fix for drag and drop items */
+[style*=transform] {
+  max-width: 100% !important;
+}
+
+/* Drag and drop touch fixes */
+[style*="touch-action: none"] {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Make drag handle more visible and touchable */
+.cursor-grab {
+  cursor: grab !important;
+}
+
+.cursor-grabbing {
+  cursor: grabbing !important;
+}
+
+/* Ensure drag items are touchable */
+[data-sortable] {
+  touch-action: none !important;
+}
+
+/* Video player fixes */
+video {
+  max-width: 100% !important;
+  background-color: #000 !important;
+}
+
+video::-webkit-media-controls {
+  display: flex !important;
+}
+
+iframe {
+  max-width: 100% !important;
+  border: none !important;
+}
+
+/* Ensure buttons are always clickable */
+button {
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.1) !important;
+}
+
+button:active {
+  opacity: 0.8 !important;
+}
+
+button:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+}
+
+/* === SMOOTH TRANSITIONS === */
+
+/* Page transitions */
+.min-h-screen {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Modal transitions */
+.fixed.inset-0.bg-black\/50 {
+  animation: fadeIn 0.15s ease-out;
+}
+
+.fixed.inset-0 > .bg-white {
+  animation: slideUp 0.2s ease-out;
+}
+
+/* Prevent layout shifts */
+img {
+  transition: opacity 0.2s ease;
+}
+
+img[src=""], img:not([src]) {
+  opacity: 0;
+}
+
+/* Smooth state changes */
+.card, button, input, textarea, select {
+  transition: all 0.15s ease !important;
+}
+
+/* Loading states */
+.skeleton {
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Tabs smooth scroll */
+.overflow-x-auto {
+  scroll-behavior: smooth;
+}
+
+/* Form elements smooth focus */
+input:focus, textarea:focus, select:focus {
+  transition: box-shadow 0.15s ease, border-color 0.15s ease !important;
+}
+
+/* Button press feedback */
+button:active:not(:disabled) {
+  transform: scale(0.97);
+  transition: transform 0.1s ease !important;
+}
+
+/* List items */
+.space-y-2 > *, .space-y-3 > *, .space-y-4 > * {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Prevent content jumping */
+.h-32, .h-40, .h-48, .h-64 {
+  min-height: inherit;
+}
+
+/* Image containers */
+.object-cover {
+  background-color: #f3f4f6;
+}
+
+/* Smoother scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === SCROLLBAR FOR DESKTOP === */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  display: block !important;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Enable horizontal scroll on desktop */
+@media (hover: hover) and (pointer: fine) {
+  .overflow-x-auto {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .overflow-x-auto::-webkit-scrollbar {
+    height: 8px;
+    display: block !important;
+  }
+  
+  .overflow-x-auto::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  
+  .overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+}
+
+/* Ensure tabs container allows scroll */
+.flex.overflow-x-auto {
+  -ms-overflow-style: auto;
+  scrollbar-width: thin;
+}
+
+/* Safe area для iPhone notch */
+.safe-top {
+  padding-top: 90px !important;
+}
+
+/* Page transition animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from { 
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* Staggered animation for list items */
+.animate-stagger > * {
+  animation: slideUp 0.4s ease-out both;
+}
+
+.animate-stagger > *:nth-child(1) { animation-delay: 0s; }
+.animate-stagger > *:nth-child(2) { animation-delay: 0.05s; }
+.animate-stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.animate-stagger > *:nth-child(4) { animation-delay: 0.15s; }
+.animate-stagger > *:nth-child(5) { animation-delay: 0.2s; }
+.animate-stagger > *:nth-child(6) { animation-delay: 0.25s; }
+.animate-stagger > *:nth-child(7) { animation-delay: 0.3s; }
+.animate-stagger > *:nth-child(8) { animation-delay: 0.35s; }
+.animate-stagger > *:nth-child(9) { animation-delay: 0.4s; }
+.animate-stagger > *:nth-child(10) { animation-delay: 0.45s; }
